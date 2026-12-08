@@ -8,3 +8,10 @@
 .nav .logo{font-size:54px}.footer .logo{font-size:34px}.logo i{font-size:1em}
 @media(max-width:920px){.nav .logo{font-size:clamp(37px,5.5vw,48px)}}
 @media(max-width:680px){.nav .logo{font-size:clamp(31px,9.8vw,41px)}.footer .logo{font-size:29px}}
+
+/* DROP 002: the original photograph is always in the same position.
+   Only the translucent covers and zipper move; uncovered areas stay sharp. */
+.reveal-visual{background:#e2d2c3}
+.reveal-photo-wrap{display:block;position:absolute;inset:0;overflow:hidden}
+.reveal-photo{display:block;width:100%;height:100%;object-fit:contain;object-position:center;user-select:none;-webkit-user-drag:none}
+.cover-layer{background:repeating-linear-gradient(0deg,#4549430b 0px,#4549430b 1px,transparent 1px,transparent 3px),repeating-linear-gradient(90deg,#fff2 0px,#fff2 1px,transparent 1px,transparent 3px),linear-gradient(115deg,#d7dbd1a6,#aeb5a799 53%,#e1e4d5ab);backdrop-filter:blur(17px);-webkit-backdrop-filter:blur(17px)}
