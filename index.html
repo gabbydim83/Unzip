@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f6f5f0"><title>UNZIP — Curiosity unlocked.</title>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div class="bar" data-t="banner">NU DOAR CUMPERI. DEZVĂLUI CE URMEAZĂ.</div>
+<main class="wrap">
+<nav class="nav" aria-label="Navigation"><a class="logo" href="#" aria-label="UNZIP home">UNZIP<i>.</i></a><div class="navlinks"><a href="#drop" data-t="navDrop">Produsul actual</a><a href="#next" data-t="navNext">Următoarea lansare ↗</a><a href="#how" data-t="navHow">Cum funcționează</a></div><div class="navright"><button class="language" id="lang" aria-label="Change language">RO / EN</button></div></nav>
+<section class="hero" id="drop">
+<div class="product-visual"><img id="productPhoto" src="assets/images/the-abyss.webp" alt="THE ABYSS — creatură marină fantastică într-un recipient de sticlă"><span class="photo-tag">01 / THE FIRST DROP</span><span class="photo-label">UNZIP / OBJECT NO. 001</span><button class="zoom" id="zoom" aria-label="Mărește fotografia">↗</button></div>
+<div class="hero-copy"><div class="eyebrow"><i class="dot"></i><span data-t="available">DROP 001 · PRIMA LANSARE</span></div><h1>THE<span>ABYSS<em>.</em></span></h1><h2 data-t="headline">Ceva din adâncuri.</h2><p class="copy" data-t="desc">Nu toate legendele rămân pe fundul oceanului. Un obiect de colecție neobișnuit, inspirat de creaturile marine fantastice, pentru cei care preferă lucrurile cu adevărat diferite.</p><div class="price-row"><span class="price">299 <span class="currency">lei</span></span><span class="price-note" id="priceNote">/ produs</span><span class="total" id="total" aria-live="polite"></span></div><div class="buyrow"><div class="quantity"><button id="minus" aria-label="Minus">−</button><span id="qty">1</span><button id="plus" aria-label="Plus">+</button></div><a class="primary order" id="order" href="https://wa.me/40771535826?text=Salut%21%20Doresc%20s%C4%83%20comand%201%20produs%20de%20pe%20UNZIP%20%28Object%20No.%20001%20%E2%80%94%20THE%20ABYSS%29." target="_blank" rel="noopener noreferrer"><span data-t="add">Comandă acum</span><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20.5 11.5a8.5 8.5 0 0 1-12.6 7.45L3.5 20.2l1.2-4.25A8.5 8.5 0 1 1 20.5 11.5Z"/><path d="M8.2 7.5c-.8.5-.8 1.5-.3 2.5 1.5 2.9 3.7 5 6.5 5.4.9.1 1.7-.8 2-1.6l-2.5-1.3-1 1c-1.4-.5-2.7-1.8-3.2-3.1l.8-.9L9.5 7.2Z" fill="currentColor" stroke="none"/></svg></a></div><p class="under" data-t="under">Comandă direct prin WhatsApp. Fiecare produs vândut contribuie la dezvăluirea DROP 002.</p></div>
+</section>
+<div class="ticker" aria-hidden="true"><div>CURIOUS BY NATURE <b>✳</b> COLLECT THE UNEXPECTED <b>✳</b> ONE DROP AT A TIME <b>✳</b> WHAT'S NEXT? <b>✳</b> CURIOUS BY NATURE <b>✳</b> COLLECT THE UNEXPECTED <b>✳</b> ONE DROP AT A TIME <b>✳</b></div></div>
+<section id="next"><div class="section-head"><div><div class="eyebrow">THE REVEAL EXPERIENCE / 002</div><h2>What's next<span style="color:#859b28">?</span></h2></div><span class="index">02 — 03 — 04 — ∞</span></div>
+<div class="next"><div class="reveal-visual"><div class="placeholder"><div class="placeholder-object" id="object"></div><span class="placeholder-text" id="placeholderText" data-t="placeholder">IMAGINEA PRODUSULUI URMEAZĂ</span></div><div class="cover-layer" id="leftCover"></div><div class="cover-layer" id="rightCover"></div><svg class="zipper" id="zipper" viewBox="0 0 400 350" preserveAspectRatio="none" aria-hidden="true">
+<defs>
+ <linearGradient id="zipMetal" x1="0" y1="0" x2="1" y2=".85"><stop offset="0" stop-color="#67645b"/><stop offset=".18" stop-color="#faf5dc"/><stop offset=".4" stop-color="#b0a995"/><stop offset=".56" stop-color="#eae5d6"/><stop offset=".8" stop-color="#817a6d"/><stop offset="1" stop-color="#c7c1ad"/></linearGradient>
+ <linearGradient id="pullMetal"><stop stop-color="#6e6c63"/><stop offset=".2" stop-color="#fffbee"/><stop offset=".48" stop-color="#b6b09c"/><stop offset=".7" stop-color="#f1ecdc"/><stop offset="1" stop-color="#79766d"/></linearGradient>
+ <filter id="zipShadow" x="-100%" y="-25%" width="300%" height="150%"><feDropShadow dx="2" dy="3" stdDeviation="2" flood-opacity=".45"/></filter>
+</defs>
+<g id="zipLines" filter="url(#zipShadow)">
+ <path id="tapeL" class="zip-tape"/><path id="tapeR" class="zip-tape"/>
+ <path id="stitchL" class="zip-stitch"/><path id="stitchR" class="zip-stitch"/>
+ <path id="centerTape" class="zip-tape zip-closed"/>
+ <path id="edgeL" class="zip-rail"/><path id="edgeR" class="zip-rail"/><path id="center" class="zip-rail zip-closed"/>
+ <g id="teethL"></g><g id="teethR"></g><g id="closedTeeth"></g>
+</g>
+<g id="pull" filter="url(#zipShadow)">
+ <path d="M-17 -9 Q-18 -19 -10 -22 H10 Q18 -19 17 -9 L11 10 H-11Z" transform="translate(200 0)" fill="url(#pullMetal)" stroke="#514f47" stroke-width=".9"/>
+ <rect x="190" y="0" width="20" height="14" rx="5" fill="#716f65" stroke="#f1e8d2" stroke-width="1.5"/>
+ <path d="M189 7 Q188 3 195 3 H205 Q212 3 211 7 L207 43 Q206 50 200 50 Q194 50 193 43Z M196 17 L196 36 Q200 40 204 36 V17Z" fill="url(#pullMetal)" fill-rule="evenodd" stroke="#726e61" stroke-width="1.1"/>
+ <path d="M190 9 L194 42" stroke="#fff6de" stroke-width="1.2" opacity=".65"/>
+</g></svg><span class="reveal-badge" id="status">DROP 002 · LOCKED</span><span class="visual-num">UNZIP / SECRET OBJECT</span></div>
+<div class="next-copy"><div class="eyebrow"><i class="dot"></i><span data-t="revealLabel">DEZVĂLUIRE COLECTIVĂ</span></div><h3 id="stageTitle">Ceva urmează.</h3><p class="copy" id="stageDesc">Un produs misterios așteaptă în spatele fermoarului. Fiecare comandă ne aduce mai aproape.</p><div class="counter"><strong id="count">0 <span>/ 20</span></strong><span id="percent">0% unlocked</span></div><div class="track" role="progressbar" aria-valuemin="0" aria-valuemax="20" aria-valuenow="0" aria-label="Reveal progress"><div class="fill" id="fill" style="width:0%"></div></div><div class="milestones" id="milestones"></div><div class="demo"><span data-t="demo">TESTEAZĂ FERMUARUL:</span><button data-sold="0">0</button><button data-sold="5">5</button><button data-sold="10">10</button><button data-sold="15">15</button><button data-sold="20">20</button></div></div></div>
+</section>
+<section class="explain" id="how"><article><span class="number">01 / DISCOVER</span><h4 data-t="how1">Descoperă.</h4><p data-t="how1p">Fiecare lansare aduce un obiect neobișnuit, creat pentru a stârni curiozitatea.</p></article><article><span class="number">02 / UNZIP</span><h4 data-t="how2">Deschide.</h4><p data-t="how2p">La fiecare 5 produse vândute, fermoarul dezvăluie o nouă parte din mister.</p></article><article><span class="number">03 / REPEAT</span><h4 data-t="how3">Explorează din nou.</h4><p data-t="how3p">La 20 de produse vândute, următoarea lansare devine vizibilă. Misterul continuă.</p></article></section>
+<footer class="footer"><a class="logo" href="#">UNZIP<i>.</i></a><span>Curiosity unlocked.</span><span>© 2026 UNZIP · <span data-t="prototype">Prototip demonstrativ</span></span></footer></main>
+
+<div class="lightbox" id="lightbox"><button class="close" id="closePhoto" aria-label="Close photo">×</button><img alt="THE ABYSS"></div><div class="toast" id="toast" role="status"></div>
+<script src="assets/js/app.js" defer></script></body></html>
