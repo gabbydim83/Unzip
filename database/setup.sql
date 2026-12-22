@@ -1,4 +1,4 @@
--- UNZIP ADVENT V5 — Supabase SQL Editor
+-- UNZIP ADVENT V7 — AUTH REQUIRED — Supabase SQL Editor
 -- Safe to run again. No existing unrelated tables are modified.
 begin;
 create table if not exists public.unzip_admins (
@@ -33,7 +33,7 @@ create or replace function public.unzip_is_owner() returns boolean language sql 
 set search_path = public, pg_temp as $$
   select exists (select 1 from public.unzip_admins where user_id=auth.uid());
 $$;
-revoke all on function public.unzip_is_owner() from public;
+revoke all on function public.unzip_is_owner() from public, anon, authenticated;
 grant execute on function public.unzip_is_owner() to authenticated;
 drop policy if exists "unzip owner reads drops" on public.unzip_drops;
 create policy "unzip owner reads drops" on public.unzip_drops for select to authenticated using (public.unzip_is_owner());
@@ -55,12 +55,12 @@ begin
   end loop;
 end;
 $$;
-revoke all on function public.unzip_reconcile() from public;
+revoke all on function public.unzip_reconcile() from public, anon, authenticated;
 create or replace function public.unzip_reconcile_trigger() returns trigger language plpgsql security definer
 set search_path=public,pg_temp as $$
 begin perform public.unzip_reconcile();return new;end;
 $$;
-revoke all on function public.unzip_reconcile_trigger() from public;
+revoke all on function public.unzip_reconcile_trigger() from public, anon, authenticated;
 drop trigger if exists unzip_reconcile_after_update on public.unzip_drops;
 create trigger unzip_reconcile_after_update after update of sold_count,unlock_goal on public.unzip_drops
 for each row execute function public.unzip_reconcile_trigger();
@@ -91,7 +91,7 @@ begin
   if not found then raise exception 'Invalid drop';end if;
 end;
 $$;
-revoke all on function public.unzip_update_product(integer,jsonb) from public;
+revoke all on function public.unzip_update_product(integer,jsonb) from public, anon, authenticated;
 grant execute on function public.unzip_update_product(integer,jsonb) to authenticated;
 
 create or replace function public.unzip_add_sales(p_position integer,p_delta integer) returns integer language plpgsql security definer
@@ -107,7 +107,7 @@ begin
   return result;
 end;
 $$;
-revoke all on function public.unzip_add_sales(integer,integer) from public;
+revoke all on function public.unzip_add_sales(integer,integer) from public, anon, authenticated;
 grant execute on function public.unzip_add_sales(integer,integer) to authenticated;
 
 create or replace function public.unzip_set_sales(p_position integer,p_count integer) returns integer language plpgsql security definer
@@ -122,7 +122,7 @@ begin
   return result;
 end;
 $$;
-revoke all on function public.unzip_set_sales(integer,integer) from public;
+revoke all on function public.unzip_set_sales(integer,integer) from public, anon, authenticated;
 grant execute on function public.unzip_set_sales(integer,integer) to authenticated;
 
 create or replace function public.unzip_open_drop(p_position integer) returns void language plpgsql security definer
@@ -137,7 +137,7 @@ begin
   perform public.unzip_reconcile();
 end;
 $$;
-revoke all on function public.unzip_open_drop(integer) from public;
+revoke all on function public.unzip_open_drop(integer) from public, anon, authenticated;
 grant execute on function public.unzip_open_drop(integer) to authenticated;
 
 -- Public endpoint exposes only the safe fields of locked products.
@@ -160,7 +160,7 @@ create or replace function public.unzip_public_calendar() returns table (
     d.teaser_path,d.teaser_asset
   from public.unzip_drops d order by d.position;
 $$;
-revoke all on function public.unzip_public_calendar() from public;
+revoke all on function public.unzip_public_calendar() from public, anon, authenticated;
 grant execute on function public.unzip_public_calendar() to anon,authenticated;
 
 insert into storage.buckets(id,name,public,file_size_limit,allowed_mime_types)
@@ -171,7 +171,7 @@ create or replace function public.unzip_can_read_asset(p_name text) returns bool
 set search_path=public,pg_temp as $$
  select exists (select 1 from public.unzip_drops d where d.teaser_path=p_name or (d.image_path=p_name and d.unlocked_at is not null))
 $$;
-revoke all on function public.unzip_can_read_asset(text) from public;
+revoke all on function public.unzip_can_read_asset(text) from public, anon, authenticated;
 grant execute on function public.unzip_can_read_asset(text) to anon,authenticated;
 drop policy if exists "unzip public permitted images" on storage.objects;
 create policy "unzip public permitted images" on storage.objects for select to anon,authenticated
@@ -198,7 +198,7 @@ on conflict(position) do nothing;
 commit;
 
 -- IMPORTANT: create the owner's user in Authentication > Users first.
--- Then replace OWNER_EMAIL_HERE below with the exact email and run the INSERT separately.
+-- Then run database/activate_owner.sql separately, after creating the account.
 -- insert into public.unzip_admins(user_id)
--- select id from auth.users where lower(email)=lower('OWNER_EMAIL_HERE')
+-- select id from auth.users where lower(email)=lower('unzip-owner@unzip.website')
 -- on conflict do nothing;

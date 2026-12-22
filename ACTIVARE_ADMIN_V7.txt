@@ -1,0 +1,45 @@
+UNZIP V7 — AUTENTIFICARE PROPRIETAR
+==================================
+Patch pentru versiunea curentă UNZIP V6. Designul, produsele, domeniul și
+numărul WhatsApp nu se schimbă. Extrage peste directorul Unzip existent.
+Nu șterge .git. V7 folosește config-v7.js, data-v7.js și owner-v7.js.
+
+1. Creează un proiect dedicat UNZIP în Supabase (supabase.com/dashboard).
+   Dacă un proiect dedicat există deja, îl poți folosi pe acela.
+2. În SQL Editor > New query, copiază tot database/setup.sql și rulează.
+   Scriptul este conceput să păstreze datele existente din calendar.
+3. Authentication > Users > Add user > Create new user.
+   Email intern: unzip-owner@unzip.website
+   Parolă: aleasă de proprietar, unică și puternică (recomandat 16+ caractere).
+   Confirmă utilizatorul manual (Auto confirm user / Confirm email).
+   Aceasta este o identitate internă, nu presupune că există o căsuță de email.
+   Pentru resetare ulterioară ai nevoie de acces la dashboard sau de o adresă
+   reală de recuperare configurată. Dacă preferi o adresă dedicată reală,
+   schimbă ownerEmail în config-v7.js și adresa din activate_owner.sql.
+4. SQL Editor > New query: rulează database/activate_owner.sql. Verifică
+   dacă rezultatul afișează emailul contului proprietarului.
+5. În Authentication, dezactivează înscrierile publice (Allow new users to
+   sign up) pentru proiectul dedicat UNZIP. Nu face această schimbare într-un
+   proiect partajat cu alte aplicații care au nevoie de înregistrări publice.
+6. Din setările proiectului Supabase, copiază Project URL și Publishable key
+   (sau cheia legacy anon, dacă aceasta e disponibilă). Completează DOAR
+   supabaseUrl și supabaseKey în assets/js/config-v7.js. Username: unzip.
+   NU folosi secret key, service_role key sau parola bazei de date.
+   NU scrie parola proprietarului în JS, HTML, SQL sau GitHub.
+7. Test local în PowerShell: py -m http.server 8000
+   http://localhost:8000/owner.html
+   - În browser privat, confirmă că panoul nu apare fără autentificare.
+   - Testează o parolă greșită; accesul trebuie refuzat.
+   - Autentifică-te cu unzip și parola creată în dashboard.
+   - Schimbă un câmp de test, reîncarcă pagina publică în alt browser.
+   - Deconectează-te; verifică încă o dată că panoul nu apare.
+   - Testează un cont Auth neautorizat: nu trebuie să citească sau să scrie
+     datele private. Backend-ul trebuie verificat înainte de lansare.
+8. După testele reușite: git add . ; git commit -m "UNZIP V7 - Owner auth" ; git push
+   Accesul clientului: https://unzip.website/owner.html
+
+Până la configurare, site-ul public afișează catalogul inițial doar pentru
+citire. NU există mod demo de administrare și NU sunt acceptate modificări
+locale. Vechile date demonstrative din browser nu sunt migrate automat.
+Autorizarea reală este verificată de Supabase prin rolul proprietarului,
+RLS și funcții RPC, nu doar prin ascunderea interfeței.

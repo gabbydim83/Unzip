@@ -10,14 +10,14 @@
 <body>
 <header class="site-header"><div class="shell header-inner"><a class="wordmark" href="index.html">UNZIP<span>.</span></a><a class="back-link" href="index.html">← Calendar public</a><button type="button" id="logout" class="lang" hidden>Deconectare</button></div></header>
 <main class="shell owner-shell">
-<section class="owner-heading"><p class="eyebrow">OWNER PANEL</p><h1>Calendarul tău<span>.</span></h1><p>Schimbă produsele, prețurile, imaginile și pragurile. Confirmă vânzările reale pentru a deschide următoarea fereastră.</p></section>
+<section class="owner-heading" id="ownerHeading" hidden><p class="eyebrow">OWNER PANEL</p><h1>Calendarul tău<span>.</span></h1><p>Schimbă produsele, prețurile, imaginile și pragurile. Confirmă vânzările reale pentru a deschide următoarea fereastră.</p></section>
 <div id="ownerStatus" class="site-status" role="status" hidden></div>
-<section id="loginPanel" class="login-panel" hidden>
-<h2>Acces proprietar</h2><form id="loginForm"><label>Email<input type="email" id="email" required autocomplete="username"></label><label>Parolă<input type="password" id="password" required autocomplete="current-password"></label><button class="button primary" type="submit">Autentificare</button></form>
+<section id="loginPanel" class="login-panel">
+<h2>Acces proprietar</h2><form id="loginForm"><label>Username<input type="text" id="username" required autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="80"></label><label>Parolă<input type="password" id="password" required autocomplete="current-password"></label><button class="button primary" type="submit">Autentificare</button></form>
 </section>
 <section id="ownerWorkspace" hidden><div id="ownerSummary" class="owner-summary"></div><div id="ownerCards" class="owner-cards"></div></section>
 </main>
-<script src="assets/js/config-v5.js"></script>
-<script src="assets/js/data-v5.js"></script>
-<script src="assets/js/owner-v5.js" defer></script>
+<script src="assets/js/config-v7.js"></script>
+<script src="assets/js/data-v7.js"></script>
+<script src="assets/js/owner-v7.js" defer></script>
 </body></html>
